@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<!--
+    Proyecto final UT6 - Tablero de tareas.
+    Estructura HTML de la aplicación.
+    La lógica de interacción se encuentra en script.js.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tablero de tareas para organizar actividades.">
+    <title>Tablero de tareas - UT6</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Cabecera principal de la aplicación -->
+    <header>
+        <h1>Tablero de tareas</h1>
+        <p>Organiza tus tareas y controla su progreso.</p>
+
+        <!-- Botón para consultar los atajos de teclado -->
+        <button type="button" id="abrir-ayuda">
+            Ayuda y atajos de teclado (?)
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Sección para crear nuevas tareas -->
+        <section aria-labelledby="titulo-nueva-tarea">
+            <h2 id="titulo-nueva-tarea">Añadir una tarea</h2>
+
+            <form id="formulario-tarea">
+                <label for="nueva-tarea">Descripción de la tarea</label>
+
+                <input
+                    type="text"
+                    id="nueva-tarea"
+                    name="tarea"
+                    placeholder="Escribe una nueva tarea..."
+                    maxlength="150"
+                    autocomplete="off"
+                >
+
+                <button type="submit">Añadir tarea</button>
+
+                <!-- Aquí se mostrarán los errores de validación -->
+                <p id="error" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- Sección para filtrar las tareas -->
+        <section aria-labelledby="titulo-filtro">
+            <h2 id="titulo-filtro">Buscar tareas</h2>
+
+            <label for="filtrar">Filtrar por texto</label>
+
+            <input
+                type="search"
+                id="filtrar"
+                placeholder="Buscar una tarea..."
+                autocomplete="off"
+            >
+
+            <label for="activar-atajos">
+                <input
+                    type="checkbox"
+                    id="activar-atajos"
+                    checked
+                >
+                Activar atajos de teclado
+            </label>
+        </section>
+
+        <!-- Tablero con las tres columnas de tareas -->
+        <section aria-labelledby="titulo-tablero">
+            <h2 id="titulo-tablero">Mis tareas</h2>
+
+            <div id="tablero">
+
+                <!-- Columna de tareas pendientes -->
+                <section
+                    class="columna"
+                    id="columna-pendiente"
+                    data-columna="pendiente"
+                    aria-labelledby="titulo-pendiente"
+                >
+                    <h3 id="titulo-pendiente">Pendiente</h3>
+
+                    <p>
+                        Tareas:
+                        <span id="contador-pendiente">0</span>
+                    </p>
+
+                    <div class="lista-tareas" id="lista-pendiente">
+                    </div>
+                </section>
+
+                <!-- Columna de tareas en curso -->
+                <section
+                    class="columna"
+                    id="columna-curso"
+                    data-columna="curso"
+                    aria-labelledby="titulo-curso"
+                >
+                    <h3 id="titulo-curso">En curso</h3>
+
+                    <p>
+                        Tareas:
+                        <span id="contador-curso">0</span>
+                    </p>
+
+                    <div class="lista-tareas" id="lista-curso">
+                    </div>
+                </section>
+
+                <!-- Columna de tareas completadas -->
+                <section
+                    class="columna"
+                    id="columna-hecha"
+                    data-columna="hecha"
+                    aria-labelledby="titulo-hecha"
+                >
+                    <h3 id="titulo-hecha">Hecha</h3>
+
+                    <p>
+                        Tareas:
+                        <span id="contador-hecha">0</span>
+                    </p>
+
+                    <div class="lista-tareas" id="lista-hecha">
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+        <!-- Región accesible para anunciar los cambios del tablero -->
+        <p
+            id="anuncios"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        ></p>
+
+    </main>
+
+    <!-- Ventana de ayuda para los atajos de teclado -->
+    <dialog id="dialogo-ayuda" aria-labelledby="titulo-ayuda">
+
+        <h2 id="titulo-ayuda">Atajos de teclado</h2>
+
+        <ul>
+            <li><kbd>n</kbd>: enfocar el campo de nueva tarea.</li>
+            <li><kbd>/</kbd>: enfocar el filtro.</li>
+            <li><kbd>?</kbd>: abrir esta ventana de ayuda.</li>
+            <li><kbd>Esc</kbd>: cerrar la ventana.</li>
+        </ul>
+
+        <form method="dialog">
+            <button type="submit">Cerrar ayuda</button>
+        </form>
+
+    </dialog>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Proyecto final UT6 - Desarrollo Web en Entorno Cliente.</p>
+    </footer>
+
+</body>
+</html>
