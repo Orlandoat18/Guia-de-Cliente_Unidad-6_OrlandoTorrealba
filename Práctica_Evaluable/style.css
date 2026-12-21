@@ -1,0 +1,322 @@
+
+/*
+ * Proyecto final UT6 - Tablero de tareas.
+ * Estilos generales, distribución de columnas,
+ * tarjetas, formularios, botones y ventanas de ayuda.
+ */
+
+/* Variables generales de diseño */
+:root {
+    --color-fondo: #f4f6fb;
+    --color-superficie: #ffffff;
+    --color-texto: #202938;
+    --color-secundario: #687386;
+    --color-principal: #5267d9;
+    --color-principal-hover: #4054c4;
+    --color-borde: #e1e5ed;
+    --color-pendiente: #e8a23a;
+    --color-curso: #5279d9;
+    --color-hecha: #37a77a;
+    --color-error: #c83e4d;
+    --sombra: 0 4px 15px rgba(30, 45, 75, 0.07);
+}
+
+/* Aplicamos el modelo de caja a todos los elementos */
+* {
+    box-sizing: border-box;
+}
+
+/* Configuración general de la página */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* Cabecera principal */
+header {
+    background-color: var(--color-superficie);
+    padding: 28px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--color-principal);
+}
+
+header p {
+    margin: 8px 0 16px;
+    color: var(--color-secundario);
+}
+
+/* Contenido principal */
+main {
+    width: min(1200px, 92%);
+    margin: 30px auto;
+}
+
+/* Secciones generales */
+main > section {
+    background-color: var(--color-superficie);
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+}
+
+/* Etiquetas de formularios */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Campos de entrada */
+input[type="text"],
+input[type="search"] {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-borde);
+    border-radius: 7px;
+    font-size: 1rem;
+    background-color: #fff;
+    color: var(--color-texto);
+    margin-bottom: 12px;
+}
+
+/* Casilla de activación de atajos */
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-right: 7px;
+    accent-color: var(--color-principal);
+    vertical-align: middle;
+}
+
+#activar-atajos + * {
+    display: inline;
+}
+
+/* Estilo general de botones */
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    background-color: var(--color-principal);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efecto al pasar el ratón */
+button:hover:not(:disabled) {
+    background-color: var(--color-principal-hover);
+    transform: translateY(-1px);
+}
+
+/* Botones deshabilitados */
+button:disabled {
+    background-color: #cbd0dc;
+    color: #626b7a;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Mensajes de error */
+#error {
+    color: var(--color-error);
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* Distribución de las tres columnas */
+#tablero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* Columnas del tablero */
+.columna {
+    min-height: 300px;
+    padding: 16px;
+    background-color: #f8f9fc;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+}
+
+/* Títulos de columnas */
+.columna h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--color-borde);
+}
+
+/* Color de identificación de cada columna */
+#columna-pendiente h3 {
+    border-color: var(--color-pendiente);
+}
+
+#columna-curso h3 {
+    border-color: var(--color-curso);
+}
+
+#columna-hecha h3 {
+    border-color: var(--color-hecha);
+}
+
+/* Contadores */
+.columna > p {
+    color: var(--color-secundario);
+    font-size: 0.9rem;
+}
+
+/* Lista donde se insertan las tareas */
+.lista-tareas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 180px;
+}
+
+/* Tarjetas de tareas */
+.tarjeta {
+    padding: 14px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-principal);
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(30, 45, 75, 0.05);
+    overflow-wrap: anywhere;
+}
+
+/* Texto de las tareas */
+.tarjeta p {
+    margin: 0 0 12px;
+    font-weight: 500;
+}
+
+/* Botones dentro de las tarjetas */
+.tarjeta button {
+    padding: 7px 10px;
+    margin: 3px 3px 0 0;
+    font-size: 0.85rem;
+}
+
+/* Botón de eliminar */
+.tarjeta button[data-accion="eliminar"] {
+    background-color: #e15b67;
+}
+
+.tarjeta button[data-accion="eliminar"]:hover:not(:disabled) {
+    background-color: #c9404e;
+}
+
+/* Región de anuncios accesibles */
+#anuncios {
+    margin-top: 18px;
+    color: var(--color-secundario);
+}
+
+/* Ventana de ayuda */
+dialog {
+    width: min(450px, 90%);
+    padding: 25px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    color: var(--color-texto);
+}
+
+dialog::backdrop {
+    background-color: rgba(20, 28, 45, 0.55);
+}
+
+dialog h2 {
+    color: var(--color-principal);
+}
+
+dialog li {
+    margin-bottom: 10px;
+}
+
+/* Apariencia de las teclas en la ayuda */
+kbd {
+    display: inline-block;
+    min-width: 25px;
+    padding: 3px 7px;
+    text-align: center;
+    background-color: #eef0f6;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+/* Pie de página */
+footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-secundario);
+    font-size: 0.9rem;
+}
+
+/* Indicador de foco para navegación con teclado */
+:focus-visible {
+    outline: 3px solid #e6a23c;
+    outline-offset: 3px;
+}
+
+/* Adaptación a tablets y pantallas medianas */
+@media (max-width: 850px) {
+    #tablero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #columna-hecha {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Adaptación a teléfonos móviles */
+@media (max-width: 580px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    main {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    main > section {
+        padding: 16px;
+    }
+
+    #tablero {
+        grid-template-columns: 1fr;
+    }
+
+    #columna-hecha {
+        grid-column: auto;
+    }
+
+    .tarjeta button {
+        margin-top: 7px;
+    }
+}
